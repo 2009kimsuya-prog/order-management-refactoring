@@ -1,6 +1,7 @@
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
+
 
 @dataclass(frozen=True)
 class OrderItem:
@@ -16,6 +17,7 @@ class OrderItem:
         if self.quantity <= 0:
             raise ValueError("Item quantity must be positive")
 
+
 @dataclass
 class Order:
     id: str
@@ -26,7 +28,7 @@ class Order:
     tax: float
     total: float
     status: str = "new"
-    created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    created_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)

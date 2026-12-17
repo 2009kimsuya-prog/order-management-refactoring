@@ -1,15 +1,19 @@
 from uuid import uuid4
+
 from .models import Order, OrderItem
 from .pricing import calculate_total
 from .repository import JsonOrderRepository
 
 ALLOWED_STATUSES = {"new", "paid", "shipped", "cancelled", "completed"}
 
+
 class OrderService:
     def __init__(self, repository: JsonOrderRepository) -> None:
         self.repository = repository
 
-    def create_order(self, customer: str, items: list[OrderItem], discount_percent: int = 0) -> Order:
+    def create_order(
+        self, customer: str, items: list[OrderItem], discount_percent: int = 0
+    ) -> Order:
         if not customer.strip():
             raise ValueError("Customer name cannot be empty")
         subtotal, tax, total = calculate_total(items, discount_percent)

@@ -2,6 +2,7 @@ from order_app.models import OrderItem
 from order_app.repository import JsonOrderRepository
 from order_app.service import OrderService
 
+
 def main() -> None:
     service = OrderService(JsonOrderRepository())
     print("Order Management System")
@@ -23,6 +24,7 @@ def main() -> None:
         print("Bye!")
     else:
         print("Unknown option")
+
 
 if __name__ == "__main__":
     main()
