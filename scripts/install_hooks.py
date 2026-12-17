@@ -13,10 +13,10 @@ def main() -> None:
     hook.write_text(
         "#!/bin/sh\n"
         "echo 'Running Ruff...'\n"
-        "ruff check . || exit 1\n"
-        "ruff format --check . || exit 1\n"
+        "py -m ruff check . || exit 1\n"
+        "py -m ruff format --check . || exit 1\n"
         "echo 'Running pytest...'\n"
-        "pytest || exit 1\n",
+        "py -m pytest || exit 1\n",
         encoding="utf-8",
     )
     with contextlib.suppress(OSError):
