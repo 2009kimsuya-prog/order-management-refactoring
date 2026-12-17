@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
+
 from .models import Order
+
 
 class JsonOrderRepository:
     def __init__(self, file_path: str | Path = "orders.json") -> None:
